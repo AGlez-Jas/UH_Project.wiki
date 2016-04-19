@@ -11,5 +11,9 @@ local hasta el sitio de GitHub.
 
 ## 2. Una WIKI
 
+Para la WIKI se emplea el mismo sitio del control de Software.
+
 ## 3. Un sitio público en donde se publique la aplicación
+
+OpenShift y trabajando
  
