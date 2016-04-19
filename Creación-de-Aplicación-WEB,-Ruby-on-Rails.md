@@ -1,3 +1,39 @@
 ## Aplicación web
 Como mencione en la pagina inicial, para la creación de la aplicación web y como lo indica el ejercicio se siguieron los pasos descritos en [http://guides.rubyonrails.org/getting_started.html](http://guides.rubyonrails.org/getting_started.html) sin mayores complicaciones se describen abreviadamente los pasos seguidos para la creación de la aplicación.
 
+
+***
+1. Primeramente se verificaron las versiones instaladas para las aplicaciones requeridas por ruby on mails:
+
+* Ruby
+* Rails
+* sqlite3
+
+Con la excepción de _sqlite3_, que ya viene instalado con el diestro de LINUX, las aplicaciones _ruby y rails_ se instalaron desde el ejercicio anterior, por lo cual no fueron pasos necesarios.
+
+La verificación se hizo en la linea de comandos utilizando la opción _--version_ , por ejemplo:
+#####_ruby --version_
+resulta ...
+#####_ruby 2.2.4p230_
+
+2.El siguiente paso fue la creación  del nuevo proyecto rails. Se utilizo la línea de comando:
+
+#####_rail new blog_
+
+en donde **"blog"** representa el nombre del proyecto
+
+3.Completado la ejecución de la linea de comando, se generaron los directorios y archivos necesarios para el proyecto. Como verificación se corre el proyecto a través de la linea de comando:
+ 
+#####_bin/rails server_
+
+En este punto tuve un error al tratar de correr la aplicación, el error se genero al no tener _javascript_ corriendo. La solución fue modificar el archivo _./blog/gemfile_ agregando las siguientes lineas:
+
+#####_gem 'therubyracer',:platforms=>:ruby_
+#####_gem 'execs'_
+
+
+_Referencia: Guion de demostración de framework de desarrollo de web_
+
+
+
+[Regreso a inicio](https://github.com/AGlez-Jas/UH_Project/wiki/Creación-de-Aplicación-WEB%2C-Ruby-on-Rails/_edit)
