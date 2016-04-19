@@ -1,6 +1,6 @@
 # Proyecto Final de Utilerías y Herramientas de Software Libre 
 
-Como preámbulo se puede mencionar que el desarrollo de la aplicación web se desarrollo en **FEDORA 22** a través una máquina virtual corriendo en **VirtualBox 5.0.14**. Se genero la aplicación de acuerdo a las instrucciones en la guía de instalación [http://guides.rubyonrails.org/getting_started.html](http://guides.rubyonrails.org/getting_started.html)
+Como preámbulo se puede mencionar que el desarrollo de la aplicación web se desarrollo en **FEDORA 22** a través una máquina virtual corriendo en **VirtualBox 5.0.14**. Se genero la aplicación de acuerdo a las instrucciones en la guía de instalación [http://guides.rubyonrails.org/getting_started.html](http://guides.rubyonrails.org/getting_started.html). Detalles de la creación de la aplicación web
 
 
 ## 1. Sitio de Control de versiones.
