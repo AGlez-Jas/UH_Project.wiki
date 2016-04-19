@@ -34,6 +34,10 @@ En este punto tuve un error al tratar de correr la aplicación, el error se gene
 
 _Referencia: Guion de demostración de framework de desarrollo de web_
 
+En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información especifica.
+
+4. El siguiente punto es generar un controlador con una acción índex
+
 
 
 [Regreso a inicio](https://github.com/AGlez-Jas/UH_Project/wiki/Creación-de-Aplicación-WEB%2C-Ruby-on-Rails/_edit)
