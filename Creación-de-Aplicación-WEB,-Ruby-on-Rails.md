@@ -59,7 +59,16 @@ Hasta este momento al correr la aplicación _(bin/rails server)_ la aplicación 
 ***
 ###  Creando Recursos, Operaciones CRUD
 
-Un recurso _(RESOURCE)_ es un termino utilizado para una colección de objetos similares, por ejemplo artículos, gente o animales. Estos recursos se pueden crear, leer, actualizar y destruir, a estas operaciones las refiere el texto como operaciones [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete)
+Un recurso _(RESOURCE)_ es un termino utilizado para una colección de objetos similares, por ejemplo artículos, gente o animales. Estos recursos se pueden crear, leer, actualizar y destruir, a estas operaciones las refiere el texto con el acrónimo [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete).
+
+Para declarar un recurso es necesario agregarlo dentro del archivo _config/routes.b_, para el ejercicio el nombre del recurso es _article_.
+
+#####_resources :articles_
+
+
+
+
+
 
 
 ***
