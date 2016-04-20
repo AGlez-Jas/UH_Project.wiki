@@ -9,7 +9,7 @@ Como mencione en la pagina inicial, para la creación de la aplicación web y co
 * Rails
 * sqlite3
 
-Con la excepción de _sqlite3_, que ya viene instalado con el diestro de LINUX, las aplicaciones _ruby y rails_ se instalaron desde el ejercicio anterior, por lo cual no fueron pasos necesarios.
+Con la excepción de _sqlite3_, que ya viene instalado con el diestro de LINUX, las aplicaciones _ruby y rails_ se instalaron desde el ejercicio anterior, por lo cual no fueron necesarios pasos adicionales.
 
 La verificación se hizo en la linea de comandos utilizando la opción _--version_ , por ejemplo:
 #####_ruby --version_
@@ -36,7 +36,11 @@ _Referencia: Guion de demostración de framework de desarrollo de web_
 
 En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información especifica.
 
-4. El siguiente punto es generar un controlador con una acción índex
+4. El siguiente punto es generar un controlador con una acción índex.
+
+#####_bin/rails generate controller welcome index_
+
+
 
 
 
