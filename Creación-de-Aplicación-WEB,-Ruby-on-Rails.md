@@ -3,11 +3,11 @@ Como mencione en la pagina inicial, para la creación de la aplicación web y co
 
 
 ***
-1. Primeramente se verificaron las versiones instaladas para las aplicaciones requeridas por ruby on mails:
+Primeramente se verificaron las versiones instaladas para las aplicaciones requeridas por ruby on mails:
 
-* Ruby
-* Rails
-* sqlite3
+* Ruby 2.2.4
+* Rails 4.2.6
+* sqlite3 3.8.9
 
 Con la excepción de _sqlite3_, que ya viene instalado con el diestro de LINUX, las aplicaciones _ruby y rails_ se instalaron desde el ejercicio anterior, por lo cual no fueron necesarios pasos adicionales.
 
@@ -16,13 +16,13 @@ La verificación se hizo en la linea de comandos utilizando la opción _--versio
 resulta ...
 #####_ruby 2.2.4p230_
 
-2.El siguiente paso fue la creación  del nuevo proyecto rails. Se utilizo la línea de comando:
+El siguiente paso fue la creación  del nuevo proyecto rails. Se utilizo la línea de comando:
 
 #####_rail new blog_
 
-en donde **"blog"** representa el nombre del proyecto
+en donde **"blog"** representa el nombre del proyecto.
 
-3.Completado la ejecución de la linea de comando, se generaron los directorios y archivos necesarios para el proyecto. Como verificación se corre el proyecto a través de la linea de comando:
+Completado la ejecución de la linea de comando, se generaron los directorios y archivos necesarios para el proyecto. Como verificación se corre el proyecto a través de la linea de comando:
  
 #####_bin/rails server_
 
@@ -32,15 +32,18 @@ En este punto tuve un error al tratar de correr la aplicación, el error se gene
 #####_gem 'execs'_
 
 
-_Referencia: Guion de demostración de framework de desarrollo de web_
+_**Referencia:** Guion de demostración de framework de desarrollo de web_
 
-En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información especifica.
+****
+### Hello, Rails
 
-4.El siguiente punto es generar un controlador con una acción índex utilizando la siguiente linea de comando
+Hasta este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información específica.
+
+Para lograr que nuestra aplicación muestre _Hello, Rails_ el primer paso es generar un controlador con una acción índex utilizando la siguiente linea de comando
 
 #####_bin/rails generate controller welcome index_
 
-    y modificar el view controller _app/views/welcome/index.html.erb_ agregando las siguientes líneas
+y modificar el view controller _app/views/welcome/index.html.erb_ agregando las siguientes líneas:
 
 #####_'Hello, Rails!_
 
@@ -51,6 +54,16 @@ El siguiente paso después de la creación del _"Controller y View"_, es indicar
 #####_root 'welcome#index'_
 
 Hasta este momento al correr la aplicación _(bin/rails server)_ la aplicación mostrara el mensaje de **_Hello Rails!_** al utilizar el navegador de internet **_http://localhost:3000_**
+
+
+***
+###  Creando Recursos, Operaciones CRUD
+
+Un recurso _(RESOURCE)_ es un termino utilizado para una colección de objetos similares, por ejemplo artículos, gente o animales. 
+
+
+***
+
 
 
 
