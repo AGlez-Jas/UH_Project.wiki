@@ -36,7 +36,7 @@ _Referencia: Guion de demostración de framework de desarrollo de web_
 
 En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información especifica.
 
-4. El siguiente punto es generar un controlador con una acción índex.
+1.4. El siguiente punto es generar un controlador con una acción índex.
 
 #####_bin/rails generate controller welcome index_
 
