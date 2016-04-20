@@ -40,9 +40,17 @@ En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acc
 
 #####_bin/rails generate controller welcome index_
 
-    y modificar el view controller
+    y modificar el view controller _app/views/welcome/index.html.erb_ agregando las siguientes líneas
 
-#####_<h1>Hello, Rails!</h1>
+#####_'Hello, Rails!_
+
+El siguiente paso después de la creación del _"Controller y View"_, es indicar a Rails que se quiere mostrar el mensaje _"Hello, Rails"_, para ello en el archivo _config/routes.rb_ se desconecta la linea **_root 'welcome#index'_**
+
+#####_Rails.application.routes.draw do_
+#####_get 'welcome/index'_
+#####_root 'welcome#index'_
+
+Hasta este momento al correr la aplicación _(bin/rails server)_ la aplicación mostrara el mensaje de **_Hello Rails!_** al utilizar el navegador de internet **_http://localhost:3000_**
 
 
 
