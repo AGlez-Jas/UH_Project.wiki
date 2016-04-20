@@ -65,6 +65,82 @@ Para declarar un recurso es necesario agregarlo dentro del archivo _config/route
 
 #####_resources :articles_
 
+Luego de declarado el recurso _articles_ será necesario 
+
+1.Generar un Controlador
+
+#####_$ bin/rails generate controller articles_
+
+El resultado de esta línea de comandos se puede observar como una clase generada dentro de la cual es posible definir los métodos:
+
+#####_class ArticlesController < ApplicationController_
+#####_end_
+
+
+generada dentro del archivo _app/controllers/articles_controller.rb_
+
+
+2.Incluir una acción dentro del controlador,para el ejercicio solo se define el método _new_
+
+#####_class ArticlesController < ApplicationController_
+#####    _def new_
+#####    _end_
+#####_end_
+
+
+3.Crear los templates y formas, para ello hay que generar un nuevo archivo _app/views/articles/new.html.erb_
+
+#####_<%= form_for :article, url: articles_path do |f| %>_
+ _<p>_
+    _<%= f.label :title %><br>_
+    _<%= f.text_field :title %>_
+  _</p>_
+ 
+  _<p>_
+    _<%= f.label :text %><br>_
+    _<%= f.text_area :text %>_
+  _</p>_
+ 
+_<p>_
+    _<%= f.submit %>_
+  _</p>_
+#####_<% end %>_
+
+
+La creación de artículos se define al generar un método dentro app/controllers/articles_controller.rb
+
+#####_class ArticlesController < ApplicationController_
+#####    _def new_
+#####    _end_
+
+#####    _def create_
+#####    _render plain: params[:article].inspect
+#####    _end_
+
+#####_end_
+
+Posteriormente es la creación del model en Rails a través de la linea de comando:
+
+#####_$ bin/rails generate model Article title:string text:text_
+
+La ejecución de la línea de comandos anterior genera varios archivos entre los que destacan _app/models/article.rb_ y db/migrate/123456797_create_articles.rb_ (el ultimo es solo un ejemplo y es diferente para cada caso) empleados para generar la estructura de la base de datos.
+
+Los archivos de migración generados por Ruby, son clases que simplifican la creación y modificación de las tables en base de datos.
+
+Como ejemplo:
+
+#####_class CreateArticles < ActiveRecord::Migration_
+  _def change_
+    _create_table :articles do |t|_
+      _t.string :title_
+      _t.text :text_
+ 
+      _t.timestamps null: false_
+    _end_
+  -end_
+#####_end_
+
+
 
 
 
