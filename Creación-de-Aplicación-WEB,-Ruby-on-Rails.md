@@ -36,12 +36,20 @@ _Referencia: Guion de demostración de framework de desarrollo de web_
 
 En este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna acción o mostrar información especifica.
 
-1.4. El siguiente punto es generar un controlador con una acción índex.
+4.El siguiente punto es generar un controlador con una acción índex utilizando la siguiente linea de comando
 
 #####_bin/rails generate controller welcome index_
 
+    y modificar el view controller
+
+#####_<h1>Hello, Rails!</h1>
 
 
 
 
-[Regreso a inicio](https://github.com/AGlez-Jas/UH_Project/wiki/Creación-de-Aplicación-WEB%2C-Ruby-on-Rails/_edit)
+
+
+
+
+
+[Regreso a inicio](https://github.com/AGlez-Jas/UH_Project/wiki/Creación-de-Aplicación-WEB%2C-Ruby-on-Rails)
