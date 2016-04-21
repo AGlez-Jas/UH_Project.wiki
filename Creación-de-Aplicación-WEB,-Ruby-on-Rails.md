@@ -3,7 +3,7 @@ Como mencione en la pagina inicial, para la creación de la aplicación web y co
 
 
 ***
-Primeramente se verificaron las versiones instaladas para las aplicaciones requeridas por ruby on mails:
+Primeramente se verificaron las versiones instaladas para las aplicaciones requeridas por ruby on rails:
 
 * Ruby 2.2.4
 * Rails 4.2.6
@@ -121,7 +121,7 @@ La creación de artículos se define al generar un método dentro app/controller
 
 Posteriormente es la creación del model en Rails a través de la linea de comando:
 
-#####_$ bin/rails generate model Article title:string text:text_
+````$ bin/rails generate model Article title:string text:text````
 
 La ejecución de la línea de comandos anterior genera varios archivos entre los que destacan _app/models/article.rb_ y db/migrate/123456797_create_articles.rb_ (el ultimo es solo un ejemplo y es diferente para cada caso) empleados para generar la estructura de la base de datos.
 
@@ -129,16 +129,195 @@ Los archivos de migración generados por Ruby, son clases que simplifican la cre
 
 Como ejemplo:
 
-#####_class CreateArticles < ActiveRecord::Migration_
-  _def change_
-    _create_table :articles do |t|_
-      _t.string :title_
-      _t.text :text_
+````
+class CreateArticles < ActiveRecord::Migration
+  def change
+    create_table :articles do |t|
+      t.string :title
+      t.text :text
  
-      _t.timestamps null: false_
-    _end_
-  -end_
-#####_end_
+      t.timestamps null: false
+    end
+  end
+end
+````
+
+El siguiente paso dentro del ejercicio permite almacenar datos dentro de dentro de la base, para ello hay que modificar el archivo _app/cotrollers/articles_controller.rb_
+
+````
+def create
+  @article = Article.new(article_params)
+ 
+  @article.save
+  redirect_to @article
+end
+ 
+private
+  def article_params
+    params.require(:article).permit(:title, :text)
+  end
+````
+
+👍 El modelo Rails puede ser inicializado con sus respectivos atributos, automáticamente mapeados dentro de su columna en la base de datos.
+
+Para mostrar un articulo almacenado en la base de datos es necesario agregar la action  _app/controllers/articles_controller.rb_
+
+````
+class ArticlesController < ApplicationController
+  def show
+    @article = Article.find(params[:id])
+  end
+  
+  def show
+    @article = Article.find(params[:id])
+  end
+ 
+  def new
+  end
+````
+
+y su vista (_view_) creando un nuevo archivo _app/views/articles/show_:
+
+````
+<p>
+  <strong>Title:</strong>
+  <%= @article.title %>
+</p>
+ 
+<p>
+  <strong>Text:</strong>
+  <%= @article.text %>
+</p>
+````
+
+o si queremos mostrar la lista de datos almacenados...
+
+_app/views/articles/index.html_
+
+````
+<h1>Listing articles</h1>
+ 
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Text</th>
+  </tr>
+ 
+  <% @articles.each do |article| %>
+    <tr>
+      <td><%= article.title %></td>
+      <td><%= article.text %></td>
+    </tr>
+  <% end %>
+</table>
+````
+
+:+1:***Aqui podemos probar nuestros avances( bin/rails server )***
+
+En este punto el ejercicio indica como crear ***links*** para navegar entre páginas 
+
+por ejemplo: *app/views/welcome/index.html*
+
+`````
+<h1>Hello, Rails!</h1>
+<%= link_to 'My Blog', controller: 'articles' %>
+
+`````
+_app/views/articles/index.html.erb_
+````
+<%= link_to 'New article', new_article_path %>
+
+`````
+
+
+_app/views/articles/new.html.erb_
+````
+<%= form_for :article, url: articles_path do |f| %>
+  ...
+<% end %>
+ 
+<%= link_to 'Back', articles_path %>
+````
+
+Para actualizar registros se agregan el metodo *update* dentro del archivo *app/controllers/articles_controller.rb*
+````
+def create
+  @article = Article.new(article_params)
+ 
+  if @article.save
+    redirect_to @article
+  else
+    render 'new'
+  end
+end
+ 
+def update
+  @article = Article.find(params[:id])
+ 
+  if @article.update(article_params)
+    redirect_to @article
+  else
+    render 'edit'
+  end
+end
+ 
+private
+  def article_params
+    params.require(:article).permit(:title, :text)
+  end
+````
+
+Para actualizar registros se agregan el metodo *update* dentro del archivo *app/controllers/articles_controller.rb*
+````
+def create
+  @article = Article.new(article_params)
+ 
+  if @article.save
+    redirect_to @article
+  else
+    render 'new'
+  end
+end
+ 
+def update
+  @article = Article.find(params[:id])
+ 
+  if @article.update(article_params)
+    redirect_to @article
+  else
+    render 'edit'
+  end
+end
+ 
+private
+  def article_params
+    params.require(:article).permit(:title, :text)
+  end
+````
+Y se edita el archivo *app/views/articles/index.html.erb* para hacer que se muestre el link *"SHOW"*
+
+````
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Text</th>
+    <th colspan="2"></th>
+  </tr>
+ 
+  <% @articles.each do |article| %>
+    <tr>
+      <td><%= article.title %></td>
+      <td><%= article.text %></td>
+      <td><%= link_to 'Show', article_path(article) %></td>
+      <td><%= link_to 'Edit', edit_article_path(article) %></td>
+    </tr>
+  <% end %>
+</table>
+`````
+
+Basicamente el rails permite facilita el manejo  de las bases de datos (Crear, Leer, Actualizar y Borrar registros) a través de la creación de métodos dentro de la clases y establecimiento de acciones.
+También es notorio la simplicidad con se generan las vistas *views* 
 
 
 
