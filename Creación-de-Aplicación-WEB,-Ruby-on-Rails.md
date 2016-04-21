@@ -12,24 +12,27 @@ Primeramente se verificaron las versiones instaladas para las aplicaciones reque
 Con la excepción de _sqlite3_, que ya viene instalado con el diestro de LINUX, las aplicaciones _ruby y rails_ se instalaron desde el ejercicio anterior, por lo cual no fueron necesarios pasos adicionales.
 
 La verificación se hizo en la linea de comandos utilizando la opción _--version_ , por ejemplo:
-#####_ruby --version_
+````ruby --version````
 resulta ...
-#####_ruby 2.2.4p230_
+````ruby 2.2.4p230````
 
 El siguiente paso fue la creación  del nuevo proyecto rails. Se utilizo la línea de comando:
 
-#####_rail new blog_
+````rail new blog````
 
 en donde **"blog"** representa el nombre del proyecto.
 
 Completado la ejecución de la linea de comando, se generaron los directorios y archivos necesarios para el proyecto. Como verificación se corre el proyecto a través de la linea de comando:
  
-#####_bin/rails server_
+````bin/rails server````
 
 En este punto tuve un error al tratar de correr la aplicación, el error se genero al no tener _javascript_ corriendo. La solución fue modificar el archivo _./blog/gemfile_ agregando las siguientes lineas:
 
-#####_gem 'therubyracer',:platforms=>:ruby_
-#####_gem 'execs'_
+`````
+gem 'therubyracer',:platforms=>:ruby_
+gem 'execs'
+
+`````
 
 
 _**Referencia:** Guion de demostración de framework de desarrollo de web_
@@ -41,17 +44,22 @@ Hasta este punto es solo un proyecto vacío, que se ejecuta sin generar ninguna 
 
 Para lograr que nuestra aplicación muestre _Hello, Rails_ el primer paso es generar un controlador con una acción índex utilizando la siguiente linea de comando
 
-#####_bin/rails generate controller welcome index_
+````bin/rails generate controller welcome index````
 
 y modificar el view controller _app/views/welcome/index.html.erb_ agregando las siguientes líneas:
 
-#####_'Hello, Rails!_
+````
+'Hello, Rails!
+````
 
 El siguiente paso después de la creación del _"Controller y View"_, es indicar a Rails que se quiere mostrar el mensaje _"Hello, Rails"_, para ello en el archivo _config/routes.rb_ se desconecta la linea **_root 'welcome#index'_**
 
-#####_Rails.application.routes.draw do_
-#####_get 'welcome/index'_
-#####_root 'welcome#index'_
+````
+Rails.application.routes.draw do
+get 'welcome/index'
+root 'welcome#index'
+
+````
 
 Hasta este momento al correr la aplicación _(bin/rails server)_ la aplicación mostrara el mensaje de **_Hello Rails!_** al utilizar el navegador de internet **_http://localhost:3000_**
 
@@ -63,18 +71,25 @@ Un recurso _(RESOURCE)_ es un termino utilizado para una colección de objetos s
 
 Para declarar un recurso es necesario agregarlo dentro del archivo _config/routes.b_, para el ejercicio el nombre del recurso es _article_.
 
-#####_resources :articles_
+````
+resources :articles
+
+````
 
 Luego de declarado el recurso _articles_ será necesario 
 
 1.Generar un Controlador
 
-#####_$ bin/rails generate controller articles_
+````
+$ bin/rails generate controller articles
+````
 
 El resultado de esta línea de comandos se puede observar como una clase generada dentro de la cual es posible definir los métodos:
 
-#####_class ArticlesController < ApplicationController_
-#####_end_
+````
+class ArticlesController < ApplicationController
+end
+````
 
 
 generada dentro del archivo _app/controllers/articles_controller.rb_
@@ -82,42 +97,48 @@ generada dentro del archivo _app/controllers/articles_controller.rb_
 
 2.Incluir una acción dentro del controlador,para el ejercicio solo se define el método _new_
 
-#####_class ArticlesController < ApplicationController_
-#####    _def new_
-#####    _end_
-#####_end_
+````
+     class ArticlesController < ApplicationController_
+        def new_
+        end
+     end
+````
 
 
 3.Crear los templates y formas, para ello hay que generar un nuevo archivo _app/views/articles/new.html.erb_
 
-#####_<%= form_for :article, url: articles_path do |f| %>_
- _<p>_
-    _<%= f.label :title %><br>_
-    _<%= f.text_field :title %>_
-  _</p>_
+````
+<%= form_for :article, url: articles_path do |f| %>
+ <p>
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </p>
  
-  _<p>_
-    _<%= f.label :text %><br>_
-    _<%= f.text_area :text %>_
-  _</p>_
+  <p>
+    <%= f.label :text %><br>
+    <%= f.text_area :text %>
+  </p>
  
-_<p>_
-    _<%= f.submit %>_
-  _</p>_
-#####_<% end %>_
+<p>
+    <%= f.submit %>
+  </p>
+<% end %>
+````
 
 
 La creación de artículos se define al generar un método dentro app/controllers/articles_controller.rb
 
-#####_class ArticlesController < ApplicationController_
-#####    _def new_
-#####    _end_
+````
+class ArticlesController < ApplicationController
+    def new
+    end
 
-#####    _def create_
-#####    _render plain: params[:article].inspect
-#####    _end_
+  def create
+     render plain: params[:article].inspect
+  end
 
-#####_end_
+ end
+````
 
 Posteriormente es la creación del model en Rails a través de la linea de comando:
 
@@ -316,13 +337,85 @@ Y se edita el archivo *app/views/articles/index.html.erb* para hacer que se mues
 </table>
 `````
 
-Basicamente el rails permite facilita el manejo  de las bases de datos (Crear, Leer, Actualizar y Borrar registros) a través de la creación de métodos dentro de la clases y establecimiento de acciones.
-También es notorio la simplicidad con se generan las vistas *views* 
+👍 Básicamente Rails  facilita el manejo  de las bases de datos (Crear, Leer, Actualizar y Borrar registros) a través de la creación de métodos dentro de la clases y establecimiento de acciones.
+También es notorio la simplicidad con se generan las vistas *views*. El framework es intuitivo y genera los archivos necesarios.
 
+Hasta este punto ArticlesController  _app/controllers/articles_controller.rb_ quedaría 
 
+````
+class ArticlesController < ApplicationController
+  def index
+    @articles = Article.all
+  end
+ 
+  def show
+    @article = Article.find(params[:id])
+  end
+ 
+  def new
+    @article = Article.new
+  end
+ 
+  def edit
+    @article = Article.find(params[:id])
+  end
+ 
+  def create
+    @article = Article.new(article_params)
+ 
+    if @article.save
+      redirect_to @article
+    else
+      render 'new'
+    end
+  end
+ 
+  def update
+    @article = Article.find(params[:id])
+ 
+    if @article.update(article_params)
+      redirect_to @article
+    else
+      render 'edit'
+    end
+  end
+ 
+  def destroy
+    @article = Article.find(params[:id])
+    @article.destroy
+ 
+    redirect_to articles_path
+  end
+ 
+  private
+    def article_params
+      params.require(:article).permit(:title, :text)
+    end
+end
+````
 
+Nota, se incluye tareas para modificar y borrar registros.
 
+***
 
+###Agregando un segundo modelo
+
+Nuevamente a través de la línea de comandos:
+
+````
+$ bin/rails generate model Comment commenter:string body:text article:references
+````
+
+se generan 4 archivos:
+ 
+* **db/migrate/201604160101_create_comments.rb**:(Nombre del archivo es diferente)Migración para crear la tabla de comentarios en la base de datos.
+* **app/models/comments.rb**:El modelo *Comment*
+* **test/models/comments_test.rb**: Modulo de prueba para el modelo *comments*
+* **test/fixtures/comments.yml**:Muestra de *comments* para usarse en prueba
+
+Nota: Es necesario correr el comando **bin/rake db:migrate**
+
+Para asociar el nuevo modelo 
 
 
 
