@@ -3,7 +3,7 @@ El sitio [OpenShift](https://openshift.redhat.com), ofrece la publicación de la
 Ofrece la conexión directa al sitio de control de versiones [GitHub](https://github.com/). También es posible manejarla desde la linea de comandos en LINUX y directamente desde el sitio su WEB.
 
 
-Tiene un inconveniente al tratar de instalar la aplicación en el sitio, y según las referencias consultadas el problema esta al tratar de  instalar  la aplicación nokogiri, se se muestra un extracto del reporte generado.
+Tiene un inconveniente al tratar de instalar la aplicación en el sitio, y según las referencias consultadas el problema esta al tratar de  instalar  la aplicación nokogiri. Aquí se muestra un extracto del reporte generado.
 
 `````
 Installing nokogiri (1.6.7.2) 
