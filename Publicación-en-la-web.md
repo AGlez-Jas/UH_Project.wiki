@@ -11,6 +11,9 @@ Gem::Installer::ExtensionBuildError: ERROR: Failed to build gem native extension
 
 `````
 
-Esta situación se presenta de igual manera al tratar de generar la cargar la aplicación desde la pagina web y al tratar de hacerlo desde la linea de comandos.
+Esta situación se presenta de igual manera al tratar de generar la carga de la aplicación desde la pagina web OpenShift o al tratar de hacerlo desde la linea de comandos directamente de la computadora.
 
 Extrañamente el ejemplo publicado funciona perfectamente al parecer por que no hace uso de bases de datos.
+
+
+Link en OpenShift: https://openshift.redhat.com/app/console/application/570f156289f5cfa94e0000ce-blogapp
