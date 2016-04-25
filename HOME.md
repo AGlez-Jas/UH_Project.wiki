@@ -15,4 +15,4 @@ Para la WIKI se emplea el mismo sitio del control de Software.
 
 ## 3. Un sitio público en donde se publique la aplicación
 
-OpenShift y trabajando
+OpenShift indica un error al subir la aplicación,  este error es derivado de OpenShift y no de la aplicación.
