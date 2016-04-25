@@ -16,4 +16,4 @@ Esta situación se presenta de igual manera al tratar de generar la carga de la 
 Extrañamente el ejemplo publicado funciona perfectamente al parecer por que no hace uso de bases de datos.
 
 
-Link en OpenShift: https://openshift.redhat.com/app/console/application/570f156289f5cfa94e0000ce-blogapp
+Link en OpenShift: blogapp-aglow.rhcloud.com
